@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controllers.QuizAttemptController"
+    style="-fx-background-color: #f4f6f9;">
+
+  <!-- TOP BAR -->
+  <top>
+    <HBox style="-fx-background-color: #1e3a5f; -fx-padding: 14 24;" alignment="CENTER_LEFT" spacing="20">
+      <Label text="📝 Quiz Attempt" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Label fx:id="questionCountLabel" text="Question 1 of 3"
+          style="-fx-text-fill: #aac4de; -fx-font-size: 14;"/>
+      <Label fx:id="timerLabel" text="Time: 10:00"
+          style="-fx-text-fill: #FFD700; -fx-font-size: 16; -fx-font-weight: bold;"/>
+    </HBox>
+  </top>
+
+  <!-- MAIN CONTENT -->
+  <center>
+    <VBox spacing="24" alignment="TOP_CENTER" style="-fx-padding: 40;">
+      <ProgressBar fx:id="progressBar" prefWidth="600" prefHeight="10" progress="0"
+          style="-fx-accent: #1D9E75;"/>
+
+      <!-- QUESTION CARD -->
+      <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 30;"
+          maxWidth="640" spacing="20">
+        <Label fx:id="questionLabel" text="Question text here"
+            style="-fx-font-size: 17; -fx-font-weight: bold; -fx-text-fill: #1e3a5f; -fx-wrap-text: true;"
+            wrapText="true" maxWidth="580"/>
+        <Separator/>
+
+        <!-- OPTIONS -->
+        <VBox spacing="12">
+          <RadioButton fx:id="optionA" text="A. Option"
+              style="-fx-font-size: 14; -fx-cursor: hand;"/>
+          <RadioButton fx:id="optionB" text="B. Option"
+              style="-fx-font-size: 14; -fx-cursor: hand;"/>
+          <RadioButton fx:id="optionC" text="C. Option"
+              style="-fx-font-size: 14; -fx-cursor: hand;"/>
+          <RadioButton fx:id="optionD" text="D. Option"
+              style="-fx-font-size: 14; -fx-cursor: hand;"/>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="12">
+          <Button fx:id="nextButton" text="Next Question ➡" onAction="#nextQuestion"
+              style="-fx-background-color: #1D9E75; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 14; -fx-padding: 10 24; -fx-cursor: hand;"/>
+          <Button text="Finish Quiz" onAction="#finishQuiz"
+              style="-fx-background-color: #E24B4A; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 14; -fx-padding: 10 24; -fx-cursor: hand;"/>
+        </HBox>
+      </VBox>
+    </VBox>
+  </center>
+</BorderPane>

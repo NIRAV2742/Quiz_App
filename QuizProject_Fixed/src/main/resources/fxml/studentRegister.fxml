@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="580" prefWidth="500"
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controllers.StudentRegisterController">
+  <VBox alignment="CENTER" spacing="0"
+      style="-fx-background-color: #1e3a5f;"
+      AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"
+      AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+    <padding><Insets topRightBottomLeft="30"/></padding>
+
+    <VBox maxWidth="380" spacing="12"
+        style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 30;">
+
+      <Label text="Student Registration"
+          style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #085041;"/>
+      <Label text="Create your account to get started"
+          style="-fx-font-size: 13; -fx-text-fill: #777;"/>
+      <Separator/>
+
+      <Label text="Full Name" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+      <TextField fx:id="nameField" promptText="e.g. Rahul Shah"
+          style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 9;"/>
+
+      <Label text="Email" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+      <TextField fx:id="emailField" promptText="e.g. rahul@gmail.com"
+          style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 9;"/>
+
+      <Label text="Roll Number" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+      <TextField fx:id="rollNoField" promptText="e.g. STU001"
+          style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 9;"/>
+
+      <Label text="Password" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+      <PasswordField fx:id="passwordField" promptText="Create password"
+          style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 9;"/>
+
+      <Label text="Confirm Password" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+      <PasswordField fx:id="confirmPasswordField" promptText="Re-enter password"
+          style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 9;"/>
+
+      <Label fx:id="errorLabel" style="-fx-text-fill: red; -fx-font-size: 12;" text=""/>
+      <Label fx:id="successLabel" style="-fx-text-fill: green; -fx-font-size: 12;" text=""/>
+
+      <Button text="Register" maxWidth="Infinity" onAction="#register"
+          style="-fx-background-color: #1D9E75; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 14; -fx-padding: 10; -fx-cursor: hand;"/>
+      <Button text="Already have an account? Login" maxWidth="Infinity" onAction="#goToLogin"
+          style="-fx-background-color: transparent; -fx-text-fill: #534AB7; -fx-font-size: 12; -fx-cursor: hand;"/>
+    </VBox>
+  </VBox>
+</AnchorPane>

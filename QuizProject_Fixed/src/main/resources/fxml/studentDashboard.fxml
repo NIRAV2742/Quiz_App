@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controllers.StudentDashboardController"
+    style="-fx-background-color: #f4f6f9;">
+
+  <!-- TOP NAV -->
+  <top>
+    <HBox style="-fx-background-color: #1D9E75; -fx-padding: 14 24 14 24;" alignment="CENTER_LEFT" spacing="16">
+      <Label text="🎓 Student Portal" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <VBox>
+        <Label fx:id="welcomeLabel" text="Welcome!" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+        <Label fx:id="rollNoLabel" text="" style="-fx-text-fill: #d0f5e8; -fx-font-size: 12;"/>
+      </VBox>
+      <Button text="Logout" onAction="#logout"
+          style="-fx-background-color: white; -fx-text-fill: #1D9E75; -fx-background-radius: 6; -fx-font-size: 13; -fx-cursor: hand; -fx-padding: 6 16 6 16;"/>
+    </HBox>
+  </top>
+
+  <!-- CENTER CONTENT -->
+  <center>
+    <VBox spacing="20" style="-fx-padding: 30;">
+
+      <!-- STATS ROW -->
+      <HBox spacing="20">
+        <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-min-width: 160;"
+            alignment="CENTER" spacing="5">
+          <Label text="📚" style="-fx-font-size: 28;"/>
+          <Label fx:id="totalQuizzesLabel" text="0"
+              style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1D9E75;"/>
+          <Label text="Available Quizzes" style="-fx-text-fill: #777; -fx-font-size: 13;"/>
+        </VBox>
+        <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-min-width: 160;"
+            alignment="CENTER" spacing="5">
+          <Label text="🏆" style="-fx-font-size: 28;"/>
+          <Label text="View" style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #534AB7;"/>
+          <Label text="Leaderboard" style="-fx-text-fill: #777; -fx-font-size: 13;"/>
+        </VBox>
+      </HBox>
+
+      <!-- QUIZ LIST -->
+      <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20;" spacing="12">
+        <Label text="Available Quizzes" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+        <Separator/>
+        <ListView fx:id="quizListView" prefHeight="200"
+            style="-fx-background-radius: 6; -fx-border-color: #eee; -fx-border-radius: 6;"/>
+        <HBox spacing="12">
+          <Button text="▶ Start Quiz" onAction="#startQuiz"
+              style="-fx-background-color: #1D9E75; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13; -fx-padding: 9 20; -fx-cursor: hand;"/>
+          <Button text="📊 My Results" onAction="#viewResults"
+              style="-fx-background-color: #534AB7; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13; -fx-padding: 9 20; -fx-cursor: hand;"/>
+          <Button text="🏆 Leaderboard" onAction="#viewLeaderboard"
+              style="-fx-background-color: #E8A838; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 13; -fx-padding: 9 20; -fx-cursor: hand;"/>
+        </HBox>
+      </VBox>
+    </VBox>
+  </center>
+</BorderPane>

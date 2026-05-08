@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="520" prefWidth="740"
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.example.quiz.HelloController">
+  <VBox alignment="CENTER" spacing="20"
+      style="-fx-background-color: #1e3a5f;"
+      AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"
+      AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+    <padding><Insets topRightBottomLeft="30"/></padding>
+
+    <Label text="My Quiz Application"
+        style="-fx-text-fill: white; -fx-font-size: 32; -fx-font-weight: bold;"/>
+    <Label text="Please select your role to login"
+        style="-fx-text-fill: #aac4de; -fx-font-size: 14;"/>
+
+    <HBox alignment="CENTER" spacing="40">
+
+      <!-- ADMIN LOGIN -->
+      <VBox prefWidth="280" spacing="10"
+          style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.2),10,0,0,3);">
+        <padding><Insets topRightBottomLeft="24"/></padding>
+        <Label text="🛡  Admin Login"
+            style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #3c3489;"/>
+        <Separator/>
+        <Label text="Email" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+        <TextField fx:id="adminEmail" promptText="admin@gmail.com"
+            style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 8;"/>
+        <Label text="Password" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+        <PasswordField fx:id="adminPassword" promptText="Enter Password"
+            style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 8;"/>
+        <Label fx:id="adminError"
+            style="-fx-text-fill: red; -fx-font-size: 12;" text=""/>
+        <Button text="Login as Admin" maxWidth="Infinity" onAction="#LoginAdmin"
+            style="-fx-background-color: #534AB7; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 14; -fx-padding: 10; -fx-cursor: hand;"/>
+      </VBox>
+
+      <!-- STUDENT LOGIN -->
+      <VBox prefWidth="280" spacing="10"
+          style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.2),10,0,0,3);">
+        <padding><Insets topRightBottomLeft="24"/></padding>
+        <Label text="🎓  Student Login"
+            style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #085041;"/>
+        <Separator/>
+        <Label text="Email" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+        <TextField fx:id="studentEmail" promptText="student@gmail.com"
+            style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 8;"/>
+        <Label text="Password" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+        <PasswordField fx:id="studentPassword" promptText="Enter Password"
+            style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #ccc; -fx-padding: 8;"/>
+        <Label fx:id="studentError"
+            style="-fx-text-fill: red; -fx-font-size: 12;" text=""/>
+        <Button text="Login as Student" maxWidth="Infinity" onAction="#LoginStudent"
+            style="-fx-background-color: #1D9E75; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 14; -fx-padding: 10; -fx-cursor: hand;"/>
+        <Button text="New Student? Register Here" maxWidth="Infinity" onAction="#goToRegister"
+            style="-fx-background-color: transparent; -fx-text-fill: #1D9E75; -fx-border-color: #1D9E75; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-size: 12; -fx-padding: 7; -fx-cursor: hand;"/>
+      </VBox>
+
+    </HBox>
+  </VBox>
+</AnchorPane>

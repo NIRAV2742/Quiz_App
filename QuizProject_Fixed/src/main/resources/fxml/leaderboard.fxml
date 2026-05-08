@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controllers.LeaderboardController"
+    style="-fx-background-color: #f4f6f9;">
+
+  <top>
+    <HBox style="-fx-background-color: #E8A838; -fx-padding: 14 24;" alignment="CENTER_LEFT" spacing="16">
+      <Label text="🏆 Leaderboard" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button text="← Back" onAction="#goBack"
+          style="-fx-background-color: white; -fx-text-fill: #E8A838; -fx-background-radius: 6; -fx-padding: 7 16; -fx-cursor: hand;"/>
+    </HBox>
+  </top>
+
+  <center>
+    <VBox spacing="20" style="-fx-padding: 30;" alignment="TOP_CENTER">
+      <Label text="Top Students - Science Quiz"
+          style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+
+      <TableView fx:id="leaderboardTable" prefWidth="700" prefHeight="400">
+        <columns>
+          <TableColumn fx:id="rankCol" text="Rank" prefWidth="80"/>
+          <TableColumn fx:id="nameCol" text="Student Name" prefWidth="200"/>
+          <TableColumn fx:id="rollCol" text="Roll No" prefWidth="120"/>
+          <TableColumn fx:id="scoreCol" text="Score" prefWidth="120"/>
+          <TableColumn fx:id="gradeCol" text="Grade" prefWidth="100"/>
+        </columns>
+      </TableView>
+    </VBox>
+  </center>
+</BorderPane>
